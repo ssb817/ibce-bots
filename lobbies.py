@@ -1,5 +1,6 @@
 import discord
 import logging
+import re
 
 BELL_EMOJI = "\U0001F514"
 NOBELL_EMOJI = "\U0001F515"
@@ -92,6 +93,10 @@ def get_map_version(map_file):
     for version in KNOWN_VERSIONS:
         if map_file == version.file_name:
             return version
+
+    # DLC patch releases share the same lobby settings.
+    if re.fullmatch(r"Impossible\.Bosses\.v1\.13\.[0-9]+", map_file):
+        return MapVersion(map_file, deprecated=False)
     return None
 
 def get_map_server_nice(server):
